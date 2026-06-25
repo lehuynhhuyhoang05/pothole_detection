@@ -1,0 +1,159 @@
+paths:
+  raw_images: data/raw/images
+  raw_annotations: data/raw/annotations
+  sample_images: data/sample/images
+  sample_annotations: data/sample/annotations
+  train_images: data/splits/train/images
+  train_annotations: data/splits/train/annotations
+  val_images: data/splits/val/images
+  val_annotations: data/splits/val/annotations
+  test_images: data/splits/test/images
+  test_annotations: data/splits/test/annotations
+  intermediate: outputs/intermediate
+  predictions: outputs/predictions
+  metrics: outputs/metrics
+  parameter_sweep: outputs/parameter_sweep
+  model: models/pothole_classifier.pkl
+
+image:
+  target_size: [640, 480]  # width, height
+
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  denoise_method: gaussian
+  blur_kernel_size: 5
+
+edge:
+  canny_threshold1: 100
+  canny_threshold2: 200
+  morphology_kernel_size: 3
+
+segmentation:
+  method: adaptive
+  adaptive_block_size: 11
+  adaptive_c: 2
+  morphology_kernel_size: 5
+
+contours:
+  min_area: 300
+  max_area: 100000
+  min_solidity: 0.2
+  min_aspect_ratio: 0.2
+  max_aspect_ratio: 5.0
+  merge_iou_threshold: 0.3
+
+classifier:
+  enabled: true
+  model_type: svm
+  patch_size: [64, 64]
+  svm_c: 10.0
+  knn_k: 5
+  decision_threshold: 0.5
+  random_state: 42
+  negative_random_per_image: 5
+  include_proposal_positives: true
+  proposal_positive_iou: 0.5
+  hard_negative_iou: 0.1
+  max_hard_negatives_per_image: 8
+  include_mser_hard_negatives: true
+  max_mser_hard_negatives_per_image: 8
+  include_texture_hard_negatives: true
+
+sliding_detector:
+  enabled: true
+  include_in_experiments: false
+  window_sizes:
+    - [96, 64]
+    - [128, 96]
+    - [160, 120]
+  stride: 64
+  y_start_ratio: 0.20
+  decision_threshold: 0.0
+  nms_iou_threshold: 0.3
+  max_detections: 5
+
+mser_candidate:
+  enabled: true
+  delta: 3
+  min_area: 300
+  max_area: 50000
+  min_aspect_ratio: 0.25
+  max_aspect_ratio: 6.0
+  decision_threshold: 0.75
+  nms_iou_threshold: 0.3
+  max_detections: 1
+  training_max_proposals: 12
+
+texture_candidate:
+  enabled: true
+  window_sizes:
+    - [48, 32]
+    - [64, 48]
+    - [96, 64]
+    - [128, 96]
+  stride: 48
+  y_start_ratio: 0.15
+  min_score: 0.55
+  training_min_score: 0.50
+  nms_iou_threshold: 0.3
+  max_proposals: 8
+  training_max_proposals: 8
+
+road_roi:
+  enabled: false
+  y_start_ratio: 0.22
+  top_width_ratio: 0.55
+  bottom_width_ratio: 1.0
+  apply_to_candidate_maps: true
+  filter_candidates: true
+  filter_final_boxes: true
+
+wet_shadow_suppression:
+  enabled: true
+  local_kernel_size: 21
+  shadow_v_max: 55
+  shadow_s_max: 90
+  puddle_s_max: 80
+  puddle_v_min: 95
+  smooth_std_max: 18.0
+  edge_density_max: 0.10
+  filter_candidates: false
+  filter_final_boxes: true
+
+mask_candidate_filter:
+  min_road_coverage: 0.45
+  max_suppression_coverage: 0.50
+
+candidate_refinement:
+  enabled: false
+  apply_to_sources: [mser_svm, texture_window, both, edge, threshold]
+  min_width: 48
+  min_height: 32
+  expand_x: 1.4
+  expand_y: 1.3
+  padding: 3
+  max_area_ratio: 0.20
+  use_dark_component: false
+
+final_box_filter:
+  enabled: true
+  min_area: 1000
+  max_area: 999999
+  min_aspect_ratio: 0.0
+  max_aspect_ratio: 6.0
+
+pipeline:
+  final_candidate_source: hybrid_mser
+
+evaluation:
+  iou_threshold: 0.5
+
+parameter_sweep:
+  canny_thresholds:
+    - [50, 150]
+    - [100, 200]
+    - [150, 250]
+  adaptive_block_sizes: [7, 11, 15]
+  svm_c_values: [0.1, 1.0, 10.0]
+  knn_k_values: [3, 5, 7]

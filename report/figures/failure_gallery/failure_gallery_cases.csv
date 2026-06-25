@@ -1,0 +1,7 @@
+case_type,image_id,tp,fp,fn,precision,recall,f1,mean_iou,note,figure
+success,potholes249.png,1,0,0,1.0,1.0,1.0,0.9231378763866878,"Success: one clear pothole, tight box",report/figures/failure_gallery/success_potholes249_overlay.png
+minor_fp,potholes408.png,1,1,0,0.5,1.0,0.6666666666666666,0.9792861172001628,Mostly correct: one TP plus one FP,report/figures/failure_gallery/minor_fp_potholes408_overlay.png
+partial_multi,potholes468.png,4,1,4,0.8,0.5,0.6153846153846154,0.7288792222329386,Partial multi-object detection,report/figures/failure_gallery/partial_multi_potholes468_overlay.png
+low_recall,potholes520.png,4,1,15,0.8,0.21052631578947367,0.3333333333333333,0.7109876391295744,Low recall: many potholes missed,report/figures/failure_gallery/low_recall_potholes520_overlay.png
+false_positive,potholes662.png,0,6,1,0.0,0.0,0.0,0.0,False-positive dominant case,report/figures/failure_gallery/false_positive_potholes662_overlay.png
+false_negative,potholes120.png,0,0,3,0.0,0.0,0.0,0.0,False negative: all GT missed,report/figures/failure_gallery/false_negative_potholes120_overlay.png
