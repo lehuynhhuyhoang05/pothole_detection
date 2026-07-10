@@ -15,7 +15,7 @@ Remote repo:
 https://github.com/lehuynhhuyhoang05/pothole_detection.git
 ```
 
-## TV1 - Nhóm trưởng
+## TV1 - Lê Huỳnh Huy Hoàng, nhóm trưởng
 
 Phụ trách:
 

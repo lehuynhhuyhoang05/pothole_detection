@@ -114,3 +114,25 @@ python -B scripts/summarize_ablation.py
 python -B scripts/generate_failure_gallery.py
 python -B scripts/setup_main_prediction.py
 ```
+
+---
+
+## Cập nhật rà soát ngày 2026-07-10
+
+Mục tiêu: rà lại source code trước khi chuẩn bị vấn đáp và bổ sung tài liệu ôn bảo vệ cho nhóm trưởng.
+
+Đã thực hiện:
+
+- Chạy `python -m compileall src scripts main.py ui_app.py`: source và script compile được.
+- Chạy `python main.py --help`: CLI chính hoạt động.
+- Chạy `python scripts/prepare_dataset.py --help`: script chuẩn bị dữ liệu hoạt động.
+- Parse `notebooks/experiment_lab_report.ipynb` bằng `json.loads`: notebook là JSON hợp lệ.
+- Smoke test backend UI qua `src.ui_runtime.run_ui_prediction`: chạy được trên ảnh test và trả về prediction box.
+- Rà source/report bằng `rg` để tìm dấu xung đột merge và ghi chú sửa lỗi khẩn cấp: không còn phát hiện trong source chính.
+- Dọn lại các thư mục cache Python phát sinh sau compile/smoke test.
+
+Chỉnh sửa nhỏ:
+
+- Bổ sung `external_recall` vào lựa chọn `--profile` của `main.py` để CLI thống nhất với UI/runtime profile.
+- Tạo lại `report/DEFENSE_NOTES_NHOM_TRUONG.md` vì README/checklist đã tham chiếu file này nhưng file chưa tồn tại trong workspace.
+- Ghi rõ TV1 là Lê Huỳnh Huy Hoàng trong report/form/checklist/guide.

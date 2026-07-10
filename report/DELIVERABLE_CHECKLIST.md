@@ -49,7 +49,7 @@ File này dùng để kiểm tra lần cuối trước khi nộp và trước kh
 - Bổ sung note chi tiết cho từng ảnh trung gian trong `report/report.md`: mỗi hình có phần "đã có gì", "ý nghĩa kỹ thuật", "kết luận rút ra".
 - Bổ sung demo flow giải thích ảnh trung gian theo mẫu "đã có gì - được gì - giới hạn gì".
 - Phân công lại để nhóm trưởng nắm phần trọng điểm: pipeline, SVM, metric, ablation, demo, phản biện.
-- Thêm `report/DEFENSE_NOTES_NHOM_TRUONG.md` để chuẩn bị Q&A.
+- Thêm `report/DEFENSE_NOTES_NHOM_TRUONG.md` để Lê Huỳnh Huy Hoàng chuẩn bị Q&A phần nhóm trưởng.
 - UI có demo ảnh có ground truth, overlay GT/pred và metric từng ảnh.
 - UI có profile `external_recall` cho ảnh ngoài dataset nhưng có cảnh báo trade-off.
 
@@ -59,7 +59,7 @@ File này dùng để kiểm tra lần cuối trước khi nộp và trước kh
 - `[Điền tên giảng viên]`
 - `[Điền nhóm]`
 - `[Điền danh sách thành viên]`
-- `[Tên bạn]`, `[Tên thành viên 2]`, `[Tên thành viên 3]`, `[Tên thành viên 4]`
+- `[Tên thành viên 2]`, `[Tên thành viên 3]`, `[Tên thành viên 4]`
 
 ## 6. Lệnh kiểm tra nhanh trước khi nộp
 

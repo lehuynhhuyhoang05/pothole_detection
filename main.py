@@ -42,9 +42,9 @@ def main() -> None:
     parser.add_argument("--config", default="config.yaml")
     parser.add_argument(
         "--profile",
-        choices=["config", "precision", "balanced", "recall"],
+        choices=["config", "precision", "balanced", "recall", "external_recall"],
         default="config",
-        help="Runtime preset for final detection without editing config.yaml.",
+        help="Runtime preset without editing config.yaml. external_recall is for out-of-dataset demo images and may increase FP.",
     )
     parser.add_argument(
         "--candidate_source",
